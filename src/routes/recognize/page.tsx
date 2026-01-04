@@ -84,6 +84,7 @@ const RecognizePage = (): JSX.Element => {
   const [selectedModel, setSelectedModel] = useState('ocr-v2');
   const [uploadVisible, setUploadVisible] = useState(false);
   const [files, setFiles] = useState<any[]>([]);
+  const [showLastItem, setShowLastItem] = useState(false);
 
   // 初始化识别文本状态
   const [recognizedTexts, setRecognizedTexts] = useState<
@@ -132,6 +133,11 @@ const RecognizePage = (): JSX.Element => {
     setFiles(object.fileList || []);
   };
 
+  const onUpload = () => {
+    setShowLastItem(true);
+    setUploadVisible(false);
+  }
+
   // 处理识别文本变化
   const handleTextChange = (label: string, value: string) => {
     setRecognizedTexts(prev => ({
@@ -151,7 +157,7 @@ const RecognizePage = (): JSX.Element => {
       />
 
       <Card title="图片展示" className="h-fit">
-        <Table dataSource={recImg} pagination={false} size="small">
+        <Table dataSource={showLastItem ? recImg : recImg.slice(0, -1)} pagination={false} size="small">
           <Table.Column
             title="序号"
             dataIndex="label"
@@ -287,6 +293,9 @@ const RecognizePage = (): JSX.Element => {
         footer={null}
         width={600}
       >
+        <div className='p-4'>
+
+
         <Upload
           action=""
           multiple
@@ -304,6 +313,14 @@ const RecognizePage = (): JSX.Element => {
             </Text>
           </div>
         </Upload>
+        <Button
+          type="primary"
+          onClick={() => onUpload()}
+          className="mt-4"
+        >
+          上传
+        </Button>
+        </div>
       </Modal>
     </div>
   );

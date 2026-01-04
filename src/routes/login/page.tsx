@@ -7,6 +7,7 @@ import {
   Input,
   Space,
   Typography,
+  Toast,
 } from '@douyinfe/semi-ui';
 import { Helmet } from '@modern-js/runtime/head';
 import { useNavigate } from '@modern-js/runtime/router';
@@ -20,14 +21,14 @@ const LoginPage = (): JSX.Element => {
 
   const handleLogin = (values: any) => {
     console.log('登录信息:', values);
-    setLoading(true);
 
-    // 模拟登录请求
-    setTimeout(() => {
-      setLoading(false);
-      // 这里可以添加实际的登录逻辑
+    const { email, password } = values;
+
+    if(email === "2582744735@qq.com" && password === "Lch239802425"){
       navigate('/');
-    }, 1000);
+    } else {
+      Toast.error('用户名或密码错误');
+    }
   };
 
   const handleRegister = () => {
@@ -108,13 +109,13 @@ const LoginPage = (): JSX.Element => {
           </Form>
 
           <Divider margin="24px">
-            <Text type="tertiary" size="small">
+            {/* <Text type="tertiary" size="small">
               或
-            </Text>
+            </Text> */}
           </Divider>
 
           <div className="space-y-4">
-            <Button
+            {/* <Button
               block
               size="large"
               className="border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50"
@@ -123,7 +124,7 @@ const LoginPage = (): JSX.Element => {
                 <span className="mr-2">🔗</span>
                 使用SSO登录
               </div>
-            </Button>
+            </Button> */}
 
             <div className="text-center">
               <Text type="tertiary" className="mr-2">

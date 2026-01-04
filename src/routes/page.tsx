@@ -1,6 +1,6 @@
 import { Button, Card, Space, Typography } from '@douyinfe/semi-ui';
-import { Helmet } from '@edenx/runtime/head';
-import { useNavigate } from '@edenx/runtime/router';
+import { Helmet } from '@modern-js/runtime/head';
+import { useNavigate } from '@modern-js/runtime/router';
 import './index.css';
 
 const { Title, Text } = Typography;
