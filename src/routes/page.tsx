@@ -1,12 +1,20 @@
 import { Button, Card, Space, Typography } from '@douyinfe/semi-ui';
 import { Helmet } from '@modern-js/runtime/head';
 import { useNavigate } from '@modern-js/runtime/router';
+import { useEffect } from 'react';
 import './index.css';
 
 const { Title, Text } = Typography;
 
 const Index = (): JSX.Element => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    if (!isAuthenticated) {
+      navigate('/login');
+    }
+  }, [navigate]);
 
   return (
     <div className="min-h-full">

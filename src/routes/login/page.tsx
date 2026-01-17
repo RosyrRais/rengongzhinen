@@ -25,6 +25,7 @@ const LoginPage = (): JSX.Element => {
     const { email, password } = values;
 
     if(email === "2582744735@qq.com" && password === "Lch239802425"){
+      localStorage.setItem('isAuthenticated', 'true');
       navigate('/');
     } else {
       Toast.error('用户名或密码错误');
@@ -42,7 +43,7 @@ const LoginPage = (): JSX.Element => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4 mt-[-100px]">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
       <Helmet>
         <title>登录 - 文本识别系统</title>
       </Helmet>

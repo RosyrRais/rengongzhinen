@@ -10,7 +10,8 @@ import {
   Typography,
   Upload,
 } from '@douyinfe/semi-ui';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from '@modern-js/runtime/router';
 import { recImg } from './const';
 
 const { Title, Text } = Typography;
@@ -81,10 +82,18 @@ const TitleBar = ({
 };
 
 const RecognizePage = (): JSX.Element => {
+  const navigate = useNavigate();
   const [selectedModel, setSelectedModel] = useState('ocr-v2');
   const [uploadVisible, setUploadVisible] = useState(false);
   const [files, setFiles] = useState<any[]>([]);
   const [showLastItem, setShowLastItem] = useState(false);
+
+  useEffect(() => {
+    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    if (!isAuthenticated) {
+      navigate('/login');
+    }
+  }, [navigate]);
 
   // 初始化识别文本状态
   const [recognizedTexts, setRecognizedTexts] = useState<
