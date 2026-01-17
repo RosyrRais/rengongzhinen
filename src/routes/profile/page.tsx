@@ -8,6 +8,7 @@ import {
   Input,
   Select,
   Space,
+  Spin,
   TabPane,
   Tabs,
   Toast,
@@ -17,6 +18,7 @@ import {
 import { Helmet } from '@modern-js/runtime/head';
 import { useNavigate } from '@modern-js/runtime/router';
 import { useState, useEffect } from 'react';
+import { useProfile, useUpdateProfile } from './hook';
 
 const { Title, Text } = Typography;
 
@@ -31,6 +33,9 @@ const ProfilePage = (): JSX.Element => {
       navigate('/login');
     }
   }, [navigate]);
+
+  // const { userInfo, loading: profileLoading, refetch: refetchUserInfo } = useProfile();
+  const { updateProfile } = useUpdateProfile();
 
   // 模拟用户数据
   const [userInfo, setUserInfo] = useState({
@@ -48,13 +53,15 @@ const ProfilePage = (): JSX.Element => {
   const handleInfoSubmit = (values: any) => {
     console.log('更新个人信息:', values);
     setLoading(true);
+    updateProfile(values);
+    setLoading(false);
 
     // 模拟API请求
-    setTimeout(() => {
-      setLoading(false);
-      Toast.success('个人信息更新成功！');
-      setUserInfo({ ...userInfo, ...values });
-    }, 1000);
+    // setTimeout(() => {
+    //   setLoading(false);
+    //   Toast.success('个人信息更新成功！');
+    //   setUserInfo({ ...userInfo, ...values });
+    // }, 1000);
   };
 
   const handlePasswordSubmit = (values: any) => {
@@ -72,6 +79,31 @@ const ProfilePage = (): JSX.Element => {
     console.log('头像上传:', fileList);
     Toast.success('头像上传成功！');
   };
+
+  if(loading) {
+      return (
+    <div className="min-h-full bg-gray-50 p-6">
+      <Helmet>
+        <title>个人中心 - 文本识别系统</title>
+      </Helmet>
+
+      <div className="max-w-4xl mx-auto">
+        {/* 页面标题 */}
+        <div className="mb-6">
+          <Title heading={2} className="text-gray-800">
+            个人中心
+          </Title>
+          <Text type="tertiary">管理您的个人信息和账户设置</Text>
+        </div>
+
+        <div className='flex justify-center items-center h-64'>
+          <Spin size='large' />
+        </div>
+
+      </div>
+    </div>
+  );
+  }
 
   return (
     <div className="min-h-full bg-gray-50 p-6">
