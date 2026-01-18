@@ -37,10 +37,10 @@ const ProfilePage = (): JSX.Element => {
 
   // 当userInfo变化时，将数据载入表单
   useEffect(() => {
-    // if (userInfo && formRef.current) {
+    if (userInfo && formRef.current) {
       // 使用Form的setFieldsValue方法
-      formRef.current.setValues(userInfo);
-    // }
+      formRef.current.formApi.setValues(userInfo);
+    }
   }, [userInfo, loading]);
 
   const handleInfoSubmit = async (values: any) => {
@@ -76,30 +76,30 @@ const ProfilePage = (): JSX.Element => {
     Toast.success('头像上传成功！');
   };
 
-  // if(loading) {
-  //     return (
-  //   <div className="min-h-full bg-gray-50 p-6">
-  //     <Helmet>
-  //       <title>个人中心 - 文本识别系统</title>
-  //     </Helmet>
+  if(loading) {
+      return (
+    <div className="min-h-full bg-gray-50 p-6">
+      <Helmet>
+        <title>个人中心 - 文本识别系统</title>
+      </Helmet>
 
-  //     <div className="max-w-4xl mx-auto">
-  //       {/* 页面标题 */}
-  //       <div className="mb-6">
-  //         <Title heading={2} className="text-gray-800">
-  //           个人中心
-  //         </Title>
-  //         <Text type="tertiary">管理您的个人信息和账户设置</Text>
-  //       </div>
+      <div className="max-w-4xl mx-auto">
+        {/* 页面标题 */}
+        <div className="mb-6">
+          <Title heading={2} className="text-gray-800">
+            个人中心
+          </Title>
+          <Text type="tertiary">管理您的个人信息和账户设置</Text>
+        </div>
 
-  //       <div className='flex justify-center items-center h-64'>
-  //         <Spin size='large' />
-  //       </div>
+        <div className='flex justify-center items-center h-64'>
+          <Spin size='large' />
+        </div>
 
-  //     </div>
-  //   </div>
-  // );
-  // }
+      </div>
+    </div>
+  );
+  }
 
   return (
     <div className="min-h-full bg-gray-50 p-6">
@@ -167,8 +167,7 @@ const ProfilePage = (): JSX.Element => {
               <div className="pt-4">
                 <Form
                   className="max-w-2xl"
-                  key="infoForm"
-                  ref={formRef.current}
+                  ref={formRef}
                   onSubmit={handleInfoSubmit}
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
