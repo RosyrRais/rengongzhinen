@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const host = 'http://39.104.20.66:8000';
+const host = '/go/api';
 
 export interface UserInfo {
   username: string;
@@ -23,11 +23,12 @@ export const useProfile = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${host}/profile/1`);
+      const response = await fetch(`${host}/user-info/1`);
       if (!response.ok) {
         throw new Error('Failed to fetch profile');
       }
-      const data = await response.json();
+      const data = JSON.parse((await response.json()).data);
+      console.log('===data===', data);
       setUserInfo(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
@@ -51,12 +52,12 @@ export const useUpdateProfile = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${host}/profile/1`, {
+      const response = await fetch(`${host}/user-info/1`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(userInfo),
+        body: JSON.stringify({ data: JSON.stringify(userInfo) }),
       });
       if (!response.ok) {
         throw new Error('Failed to update profile');

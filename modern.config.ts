@@ -12,4 +12,16 @@ export default defineConfig({
     }),
     tailwindcssPlugin(),
   ],
+  tools: {
+    devServer: {
+      proxy: {
+        '/go/api': {
+          target: 'http://39.104.20.66:8000',
+          changeOrigin: true,
+          pathRewrite: { '^/go/api': '' }, // 去掉 /go/api 前缀
+          // logLevel: 'debug',
+        },
+      },
+    },
+  },
 });
